@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CommitDiario, Soluções completas para a sua necessidade">
+    <meta name="keywords" content="Site, Portfólio, HTML, CSS, JavaScript, Criação de Site, programa, programador">
+    <meta name="author" content="DevRafael">
+    <title>DevRafael</title>
+
+    <link rel="stylesheet" href="CSS/estilo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="loader-spinner"></div>
+        <h3 class="colorido">Carregando</h3>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="marca">
+                <h1>Dev_Rafael</h1>
+            </div>
+
+            <div class="links">
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <button id="theme-toggle" class="btn-tema" aria-label="Alternar Tema">
+                <i class="fa-solid fa-moon"></i>
+                <span class="theme-text">Modo Escuro</span>
+            </button>
+
+            <button class="mobile-menu-btn" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="hero" id="hero">
+
+            <div class="texto-principal">
+                <h1 class="titulo-hero">
+                    <span id="texto-digitado">Transformando ideias em experiências digitais completas.</span><span class="cursor">|</span>
+                </h1>
+                <p>Criando soluções digitais que fazem a <span class="colorido">diferença</span></p>
+
+                <div class="botoes">
+                    <a href="https://wa.me/5582988960965" target="_blank" class="contato">
+                        <i class="fa-brands fa-whatsapp"></i> Entre em Contato
+                    </a>
+                    <a href="https://instagram.com/rfael.silva_" target="_blank" class="instagram">
+                        <i class="fa-brands fa-instagram"></i> Página do Instagram
+                    </a>
+                    <a href="https://github.com/DevRafaelpy" target="_blank" class="github">
+                        <i class="fa-brands fa-github"></i> Meu GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/SEU_PERFIL" target="_blank" class="linkedin">
+                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sobre" id="sobre">
+            <div class="sobre-container">
+                <div class="sobre-header">
+                    <span class="tag-subtitulo"><i class="fa-solid fa-code"></i> Quem Sou Eu</span>
+                    <h2>A união entre <span class="colorido">criatividade, código e propósito</span>.</h2>
+                    <p class="sobre-intro">
+                        Transformando ideias em projetos de alto impacto visual e digital.
+                    </p>
+                </div>
+
+                <div class="sobre-grid">
+                    <div class="sobre-galeria">
+                        <div class="foto-card foto-principal">
+                            <img src="img/MinhaFoto.jpeg" alt="Sua Foto Profissional">
+                            <div class="foto-legend">
+                                <span><i class="fa-solid fa-user-check"></i> Foco & Desenvolvimento</span>
+                            </div>
+                        </div>
+
+                        <div class="foto-card foto-secundaria">
+                            <img src="img/setup.jpg" alt="Bastidores do Trabalho / Processo Criativo">
+                            <div class="foto-legend">
+                                <span><i class="fa-solid fa-lightbulb"></i> Processo Criativo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sobre-conteudo">
+                        <div class="card-bio">
+                            <h3><i class="fa-solid fa-compass"></i> Minha Jornada</h3>
+                            <p>
+                                Acredito que grandes projetos são construídos com dedicação e evolução constante. Desde criança sou apaixonado por tecnologia e hoje transformo essa paixão em soluções digitais, unindo programação e design.
+                            </p>
+                            <p>
+                                E a cada código e projeto que construo, eles refletem minha filosofia de evoluir <strong>1% a cada dia</strong>.
+                            </p>
+                        </div>
+
+                        <div class="card-terminal">
+                            <div class="terminal-bar">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="terminal-title">perfil.config.js</span>
+                            </div>
+                            <div class="terminal-body">
+                                <code>
+                                    <span class="keyword">const</span> desenvolvedor = {<br>
+                                    &nbsp;&nbsp;localizacao: <span class="string">"Maceió - AL"</span>,<br>
+                                    &nbsp;&nbsp;foco: <span class="string">"Desenvolvimento Web & Back-End"</span>,<br>
+                                    &nbsp;&nbsp;filosofia: <span class="string">"Evolução contínua a cada commit."</span>,<br>
+                                    &nbsp;&nbsp;status: <span class="string">"Pronto para criar!"</span><br>
+                                    };
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sobre-habilidades">
+                    <h3><i class="fa-solid fa-layer-group"></i> Minhas Habilidades</h3>
+                    <div class="habilidades-tags">
+                        <div class="tag-item"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</div>
+                        <div class="tag-item"><i class="fa-brands fa-js"></i> JavaScript</div>
+                        <div class="tag-item"><i class="fa-solid fa-paintbrush"></i> Design & Artes Gráficas</div>
+                        <div class="tag-item"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
+                        <div class="tag-item"><i class="fa-brands fa-python"></i> Python</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projetos" id="projetos">
+            <div class="projetos-container">
+                <div class="projetos-header">
+                    <span class="tag-subtitulo"><i class="fa-solid fa-folder-open"></i> Meus Trabalhos</span>
+                    <h2>Projetos em <span class="colorido">Destaque</span></h2>
+                    <p class="projetos-intro">
+                        Confira algumas das soluções que desenvolvi, variando entre desenvolvimento web, lógica em C e projetos visuais.
+                    </p>
+                </div>
+
+                <div class="projetos-grid">
+                    <article class="projeto-card">
+                        <div class="projeto-imagem">
+                            <img src="img/portfolio.png" alt="Preview do Portfólio CommitDiario">
+                            <span class="badge-categoria"><i class="fa-solid fa-globe"></i> Web Dev</span>
+                        </div>
+                        <div class="projeto-corpo">
+                            <h3>Portfólio Pessoal</h3>
+                            <p>
+                                Website portfólio autoral desenvolvido com foco em modernidade, responsividade e experiência do usuário para apresentar serviços e projetos.
+                            </p>
+                            <div class="projeto-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="projeto-acoes">
+                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
+                                    <i class="fa-brands fa-github"></i> Repositório
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="projeto-card">
+                        <div class="projeto-imagem">
+                            <img src="img/SistemaC.png" alt="Sistema de Biblioteca em C">
+                            <span class="badge-categoria"><i class="fa-solid fa-terminal"></i> Terminal / C</span>
+                        </div>
+                        <div class="projeto-corpo">
+                            <h3>Sistema de Gestão de Biblioteca</h3>
+                            <p>
+                                Aplicação desenvolvida em C para rodar via terminal. Inclui rotinas de cadastro, consulta, empréstimo de livros e persistência de dados.
+                            </p>
+                            <div class="projeto-tags">
+                                <span>Linguagem C</span>
+                                <span>Terminal (CLI)</span>
+                                <span>Estrutura de Dados</span>
+                            </div>
+                            <div class="projeto-acoes">
+                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
+                                    <i class="fa-brands fa-github"></i> Repositório
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="projeto-card">
+                        <div class="projeto-imagem">
+                            <img src="img/artconfecções.png" alt="Confecção e Estamparia">
+                             <span class="badge-categoria"><i class="fa-solid fa-globe"></i> Web Dev</span>
+                        </div>
+                        <div class="projeto-corpo">
+                            <h3>Landing Page para Confecção</h3>
+                            <p>
+                                Página desenvolvida para apresentar o catálogo de produtos e serviços da gráfica/confecção, focada em atrair clientes e exibir a identidade visual da marca.
+                            </p>
+                            <div class="projeto-tags">
+                                <span>Web Design</span>
+                                <span>Estamparia</span>
+                                <span>Identidade Visual</span>
+                            </div>
+                            <div class="projeto-acoes">
+                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
+                                    <i class="fa-brands fa-github"></i> Repositório
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="commit" id="blog">
+            <div class="commit-container">
+                <div class="commit-header">
+                    <span class="tag-subtitulo"><i class="fa-brands fa-instagram"></i> Bastidores & Conteúdo</span>
+                    <h2>Acompanhe minha <span class="colorido">rotina de código</span> no Instagram</h2>
+                    <p class="commit-intro">
+                        compartilho o meu dia a dia como desenvolvedor, bastidores de projetos em andamento, códigos práticos e estudos da faculdade.
+                    </p>
+                </div>
+
+                <div class="commit-grid">
+                    <div class="commit-card-visual">
+                        <div class="social-frame">
+                            <div class="social-header">
+                                <div class="perfil-info">
+                                    <i class="fa-solid fa-circle-user avatar-icon"></i>
+                                    <div>
+                                        <strong>@rfael.silva_</strong>
+                                        <span>Maceió, AL</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            
+                            <div class="social-imagem">
+                                <img src="img/Livro.jpg" alt="Rotina de Programação e Estudos CommitDiario">
+                                <div class="social-overlay-badge">
+                                    <i class="fa-solid fa-fire"></i> Evolução Diária
+                                </div>
+                            </div>
+
+                            <div class="social-footer">
+                                <div class="social-icons">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </div>
+                                <p class="social-legenda">
+                                    <strong>@rfael.silva_:</strong> Mais um dia de código, aprendizados e criação de interfaces modernas! 🚀💻 #DevLife #WebDev #Maceio
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="commit-conteudo">
+                        <h3><i class="fa-solid fa-laptop-code"></i> O que você encontra na página?</h3>
+                        
+                        <div class="topicos-list">
+                            <div class="topico-item">
+                                <div class="topico-icone"><i class="fa-solid fa-calendar-check"></i></div>
+                                <div class="topico-texto">
+                                    <h4>Evolução Técnica Constante</h4>
+                                    <p>Compartilho os desafios diários de código, estudos avançados e a busca contínua por aprimoramento no desenvolvimento web.</p>
+                                </div>
+                            </div>
+
+                            <div class="topico-item">
+                                <div class="topico-icone"><i class="fa-solid fa-lightbulb"></i></div>
+                                <div class="topico-texto">
+                                    <h4>Compartilhamento de Conhecimento</h4>
+                                    <p>Dicas práticas, soluções de bugs comuns e dicas de front-end para ajudar a comunidade de tecnologia.</p>
+                                </div>
+                            </div>
+
+                            <div class="topico-item">
+                                <div class="topico-icone"><i class="fa-solid fa-diagram-project"></i></div>
+                                <div class="topico-texto">
+                                    <h4>Transparência Profissional</h4>
+                                    <p>Bastidores reais de como construo projetos do zero, focando em organização de código, lógica e boas práticas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="commit-cta">
+                            <a href="https://instagram.com/comm.itdiario" target="_blank" class="btn-instagram-sigam">
+                                <i class="fa-brands fa-instagram"></i> Siga no Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col marca-col">
+                <p>
+                    Transformando ideias em experiências digitais modernas e evoluindo a cada commit.
+                </p>
+                <span class="footer-local"><i class="fa-solid fa-location-dot"></i> Maceió - Alagoas, Brasil</span>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#hero"><i class="fa-solid fa-chevron-right"></i> Início</a></li>
+                    <li><a href="#sobre"><i class="fa-solid fa-chevron-right"></i> Sobre Mim</a></li>
+                    <li><a href="#projetos"><i class="fa-solid fa-chevron-right"></i> Projetos</a></li>
+                    <li><a href="#commit"><i class="fa-solid fa-chevron-right"></i> CommitDiario</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col redes-col">
+                <h4>Conecte-se Comigo</h4>
+                <p>Siga minhas redes ou entre em contato para desenvolvermos algo incrível juntos.</p>
+                <div class="footer-social-links">
+                    <a href="https://wa.me/5582988960965" target="_blank" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com/comm.itdiario" target="_blank" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/erickgsilva2025-create" target="_blank" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/SEU_PERFIL" target="_blank" class="Linkedin">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>    
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p>&copy; 2026 <strong>Dev_Rafael</strong>. Todos os direitos reservados.</p>
+                <p class="desenvolvido">Desenvolvido com <i class="fa-solid fa-heart colorido"></i> em Maceió/AL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JavaScript/index.js"></script>
+</body>
+</html>

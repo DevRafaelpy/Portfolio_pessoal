@@ -1,0 +1,1215 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. VARIÁVEIS GERAIS (LIGHT MODE - PADRÃO)
+   ========================================================================== */
+:root {
+    /* Cores de Fundo e Texto continuam iguais... */
+    --bg-primary: #ffffff; 
+    --bg-secondary: #f4f7f6; 
+    --card-bg: #ffffff;
+    --text-main: #1a1a1a;
+    --text-muted: #666666;
+    
+    --color-blue: #2563eb;
+    --color-purple: #7c3aed;
+    --color-gradient: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+    
+    /* 👇 O QUE MUDA ESTÁ AQUI ABAIXO 👇 */
+    /* Bordas e Sombras (Agora em Roxo) */
+    --border-color: rgba(124, 58, 237, 0.4); 
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    
+    /* Efeitos Neon (Agora em Roxo) */
+    --neon-glow: 0 0 10px rgba(124, 58, 237, 0.4), 0 0 20px rgba(124, 58, 237, 0.2);
+    --hover-glow: 0 5px 15px rgba(124, 58, 237, 0.4);
+}
+
+CSS
+*, *::before, *::after {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ==========================================================================
+   2. VARIÁVEIS (DARK MODE)
+   ========================================================================== */
+[data-theme="dark"] {
+    /* Cores de Fundo */
+    --bg-primary: #0a0a0a; /* Fundo principal (Preto) */
+    --bg-secondary: #121212; /* Fundo secundário (Preto um pouco mais claro) */
+    --card-bg: #1a1a1a;
+    
+    /* Cores de Texto */
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    /* Cores da Marca (Mais brilhantes para o Dark Mode) */
+    --color-blue: #3b82f6;
+    --color-purple: #8b5cf6;
+    
+    /* Bordas e Sombras (Neon) */
+    --border-color: rgba(59, 130, 246, 0.4);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    
+    /* Efeitos Neon */
+    --neon-glow: 0 0 10px rgba(59, 130, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2);
+    --hover-glow: 0 0 15px rgba(59, 130, 246, 0.6), 0 0 30px rgba(139, 92, 246, 0.6);
+}
+
+/* ==========================================================================
+   3. RESET & BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+
+/* Classe utilitária para o gradiente de texto */
+.colorido {
+    background: var(--color-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   4. TELA DE CARREGAMENTO (LOADER)
+   ========================================================================== */
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--bg-secondary);
+    border-top: 5px solid var(--color-blue);
+    border-right: 5px solid var(--color-purple);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: var(--neon-glow);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   5. HEADER & NAVEGAÇÃO
+   ========================================================================== */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1000;
+}
+
+.header.scrolled {
+    background-color: var(--bg-primary);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .header.scrolled {
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--neon-glow);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.marca h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.links ul {
+    display: flex;
+    gap: 30px;
+}
+
+.links a {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.links a:hover {
+    color: var(--color-blue);
+    /* Brilho sutil no texto no dark mode */
+}
+
+/* Aplica brilho sutil no texto apenas quando o tema escuro estiver ativo */
+:root[data-theme="dark"] .links a:hover {
+    text-shadow: 0 0 8px var(--color-blue);
+}
+
+.btn-tema {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.btn-tema:hover {
+    transform: translateY(-3px); /* Efeito de elevação leve (levitação) */
+    color: var(--color-purple);
+    border-color: var(--color-purple);
+    background-color: var(--bg-primary);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.25); /* Sombra difusa moderna */
+}
+
+/* ==========================================================================
+   6. SEÇÃO HERO (INÍCIO)
+   ========================================================================== */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Organiza os elementos de cima para baixo */
+    align-items: center;    /* Centraliza horizontalmente */
+    justify-content: center;/* Centraliza verticalmente */
+    text-align: center;     /* Centraliza todo o texto */
+    min-height: 100vh;
+    padding: 120px 5% 50px;
+    width: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/FundoHeroWhite.png'); /* Caminho da sua imagem light */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Camada da imagem de Fundo Escuro (Dark Mode) */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../img/FundoHeroDark.png'); /* Caminho da sua imagem dark */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Quando o tema for escuro, a imagem clara some (opacity: 0) e a escura aparece (opacity: 1) */
+[data-theme="dark"] .hero::before {
+    opacity: 0;
+}
+
+[data-theme="dark"] .hero::after {
+    opacity: 1;
+}
+
+/* No Modo Escuro, oculta a clara e exibe a escura */
+[data-theme="dark"] .logo-light {
+    display: none;
+}
+[data-theme="dark"] .logo-dark {
+    display: block;
+    max-width: 80%;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(var(--neon-glow));
+}
+
+[data-theme="dark"] .hero{
+    background-image: url('../img/FundoHeroDark.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.texto-principal {
+    flex: unset;            /* Remove o comportamento antigo de divisão de colunas */
+    padding-right: 0;
+    max-width: 1100px;       /* Limita a largura para a leitura ficar confortável */
+    margin: 0 auto;         /* Garante o centramento automático */
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Centraliza o título, subtítulo e a caixa de botões */
+}
+
+.texto-principal h2 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.titulo-hero {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+/* Cursor sutil que acompanha o final do texto */
+.cursor {
+    display: inline-block;
+    color: var(--color-purple);
+    font-weight: 300;
+    margin-left: 2px;
+    animation: piscar-cursor 0.8s infinite;
+}
+
+@keyframes piscar-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.texto-principal p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centraliza os botões de contato, instagram e github */
+    gap: 15px;
+}
+
+.botoes a {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.contato {
+    background: var(--color-gradient);
+    color: #fff;
+    box-shadow: var(--hover-glow);
+}
+
+.instagram, .github, .linkedin {
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+}
+
+/* Efeito de Hover Criativo nos Botões */
+.botoes a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-glow);
+}
+
+[data-theme="dark"] .botoes a:hover {
+    border-color: #fff; /* Borda branca no hover no Dark Mode para destacar */
+    color: #fff;
+}
+
+[data-theme="dark"] .instagram:hover, [data-theme="dark"] .github:hover {
+    background: transparent;
+}
+
+/* ==========================================================================
+   7. SEÇÃO SOBRE
+   ========================================================================== */
+.sobre {
+    width: 100%;
+    padding: 140px 5%; /* Aumentado para dar mais respiro vertical */
+    background-color: var(--bg-primary);
+    position: relative;
+    z-index: 1;
+}
+
+.sobre-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.sobre-header {
+    text-align: center;
+    margin-bottom: 80px; /* Maior espaçamento antes do grid */
+}
+
+.tag-subtitulo {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: rgba(37, 99, 235, 0.1);
+    color: var(--color-blue);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .tag-subtitulo {
+    background-color: rgba(37, 99, 235, 0.2);
+    border: 1px solid var(--color-blue);
+}
+
+.sobre-header h2 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.sobre-intro {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Grid principal: Lado a lado com mais respiro */
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px; /* Espaçamento bem maior entre a galeria e o conteúdo */
+    align-items: center;
+}
+
+/* Fotos */
+.sobre-galeria {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Maior espaçamento entre as imagens empilhadas */
+}
+
+.foto-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--neon-glow); /* Trocado para o neon */
+    border: 2px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+
+[data-theme="dark"] .foto-card {
+    box-shadow: var(--neon-glow);
+}
+
+.foto-card img {
+    width: 100%;
+    height: 290px; /* Altura maior e imponente */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.foto-card:hover img {
+    transform: scale(1.04);
+}
+
+.foto-legend {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.3));
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Conteúdo e Terminal */
+.sobre-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 35px; /* Espaçamento interno distribuído */
+}
+
+.card-bio {
+    padding: 30px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+
+[data-theme="dark"] .card-bio {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.card-bio h3 {
+    margin-bottom: 15px;
+    color: var(--color-purple);
+    font-size: 1.6rem;
+}
+
+.card-bio p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Estilo do Terminal Fixado */
+.card-terminal {
+    background-color: #1e1e1e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--neon-glow); /* Trocado para o neon */
+    border: 1px solid var(--border-color); /* Usando a nova borda azulada */
+}
+
+[data-theme="dark"] .card-terminal {
+    box-shadow: var(--neon-glow);
+    border-color: var(--color-blue);
+}
+
+.terminal-bar {
+    background-color: #2d2d2d;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.red { background-color: #ff5f56; }
+.dot.yellow { background-color: #ffbd2e; }
+.dot.green { background-color: #27c93f; }
+
+.terminal-title {
+    margin-left: auto;
+    margin-right: auto;
+    color: #999;
+    font-size: 0.85rem;
+    font-family: monospace;
+}
+
+.terminal-body {
+    padding: 22px;
+    color: #e6e6e6;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.keyword { color: #569cd6; }
+.string { color: #ce9178; }
+
+/* Habilidades */
+
+.sobre-habilidades {
+    margin-top: 60px;       /* Cria um espaçamento (respiro) em relação ao que está acima */
+    text-align: center;     /* Centraliza o conteúdo textual */
+}
+
+.sobre-habilidades h3 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;    /* Espaço entre o título e as tags de habilidades */
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-main);
+}
+.habilidades-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centraliza todas as tags horizontalmente */
+    gap: 16px; /* Aumenta o espaço de respiro entre as tags */
+    margin-top: 25px; /* Dá mais distância em relação ao texto ou elemento de cima */
+}
+
+.tag-item {
+    padding: 12px 24px; /* Um toque a mais de padding para as tags ficarem mais encorpadas */
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.tag-item:hover {
+    background: var(--color-gradient);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-4px);
+    box-shadow: var(--hover-glow);
+}
+/* ==========================================================================
+   8. SEÇÃO PROJETOS
+   ========================================================================== */
+.projetos {
+    background-color: var(--bg-primary);
+    padding: 100px 5%;
+}
+
+.projetos-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.projetos-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.projeto-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--neon-glow); /* Trocado para o neon */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-theme="dark"] .projeto-card {
+    box-shadow: var(--neon-glow);
+}
+
+.projeto-card:hover {
+    transform: translateY(-10px);
+}
+
+[data-theme="dark"] .projeto-card:hover {
+    border-color: #fff;
+}
+
+.projeto-imagem {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: #f0f0f0; /* Fallback */
+}
+
+.projeto-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.projeto-card:hover .projeto-imagem img {
+    transform: scale(1.1);
+}
+
+.badge-categoria {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(5px);
+}
+
+.projeto-corpo {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.projeto-corpo h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.projeto-corpo p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.projeto-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.projeto-tags span {
+    font-size: 0.8rem;
+    background-color: var(--bg-secondary);
+    padding: 4px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.btn-codigo {
+    align-self: flex-start;
+    padding: 10px 20px;
+    background-color: var(--color-blue);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-codigo:hover {
+    background-color: var(--color-purple);
+    box-shadow: var(--hover-glow);
+}
+.btn-secundario {
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-blue);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--hover-glow);
+}
+
+/* ==========================================================================
+   9. SEÇÃO COMMITDIARIO
+   ========================================================================== */
+.commit {
+    background-color: var(--bg-secondary); /* Alternando cor de fundo novamente */
+    padding: 100px 5%;
+}
+
+.commit-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.commit-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.commit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Frame do Instagram Mockup */
+.social-frame {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--neon-glow); /* Trocado para o neon */
+    overflow: hidden;
+}
+
+[data-theme="dark"] .social-frame {
+    box-shadow: var(--neon-glow);
+}
+
+.social-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar-icon {
+    font-size: 2rem;
+    background: var(--color-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.perfil-info strong { display: block; font-size: 0.95rem; }
+.perfil-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+.social-imagem {
+    position: relative;
+    width: 100%;
+}
+
+.social-imagem img {
+    width: 100%;
+    display: block;
+}
+
+.social-overlay-badge {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.social-footer {
+    padding: 15px;
+}
+
+.social-icons {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons i { cursor: pointer; transition: color 0.3s ease; }
+.social-icons i:hover { color: var(--color-purple); }
+
+.social-legenda { font-size: 0.9rem; color: var(--text-main); }
+
+/* Tópicos */
+.topicos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.topico-item {
+    display: flex;
+    gap: 20px;
+}
+
+.topico-icone {
+    font-size: 1.5rem;
+    color: var(--color-blue);
+    background-color: var(--bg-primary);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    box-shadow: var(--neon-glow); /* Trocado para o neon */
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .topico-icone {
+    box-shadow: var(--neon-glow);
+}
+
+.topico-texto h4 { margin-bottom: 5px; }
+.topico-texto p { color: var(--text-muted); font-size: 0.95rem; }
+
+.btn-instagram-sigam {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-instagram-sigam:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(220, 39, 67, 0.4);
+}
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+.footer {
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    padding-top: 60px;
+}
+
+[data-theme="dark"] .footer {
+    box-shadow: 0 -5px 20px rgba(59, 130, 246, 0.1); /* Brilho sutil no topo do footer */
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 40px;
+    padding: 0 5% 40px;
+}
+
+.marca-col{
+    max-width: 180px;
+    margin-bottom: 20px;
+}
+
+.marca-col p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.footer-local { font-weight: 500; color: var(--text-main); }
+
+.links-col h4, .redes-col h4 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.links-col ul li { margin-bottom: 12px; }
+.links-col a { color: var(--text-muted); transition: color 0.3s ease; }
+.links-col a:hover { color: var(--color-blue); margin-left: 5px; }
+
+.redes-col p { color: var(--text-muted); margin-bottom: 20px; }
+
+.footer-social-links { display: flex; gap: 15px; }
+.footer-social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.footer-social-links a:hover {
+    background-color: var(--color-blue);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: var(--hover-glow);
+}
+
+.footer-bottom {
+    background-color: transparent; /* Remove o fundo diferente, deixando puxar a cor principal do footer */
+    padding: 10px 0 40px 0; /* Ajustamos o espaçamento para ficar harmonioso sem a linha */
+    text-align: center;
+    border-top: none; /* Remove a linha divisória que separava as duas partes */
+}
+
+.footer-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.desenvolvido { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ==========================================================================
+   11. ANIMAÇÕES (Integração com o JS)
+   ========================================================================== */
+.anime-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.anime-scroll.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   12. RESPONSIVIDADE (MEDIA QUERIES) - ATUALIZADO
+   ========================================================================== */
+
+/* Regra global para manter as imagens sempre responsivas dentro de seus containers */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Esconde o botão hamburger no computador */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-main);
+    cursor: pointer;
+    z-index: 1002; /* Maior que a div de links para ficar clicável */
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    color: var(--color-purple);
+}
+
+/* ---------------------------------------------------
+   Telas médias (Tablets e Laptops pequenos - Até 992px) 
+   --------------------------------------------------- */
+@media (max-width: 992px) {
+    /* Ajuste de Grids para coluna única com respiro */
+    .sobre-grid, .projetos-grid, .commit-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .hero {
+        padding-top: 150px;
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .texto-principal {
+        padding-right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .botoes {
+        justify-content: center;
+    }
+    
+    /* Controle de altura das imagens para não ficarem gigantes */
+    .foto-card img {
+        height: auto;
+        max-height: 450px;
+    }
+
+    /* Footer adaptado para duas colunas */
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+}
+
+/* ---------------------------------------------------
+   Telas pequenas (Celulares - Até 768px) 
+   --------------------------------------------------- */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px; /* Ajuste sutil de leitura */
+    }
+
+    /* Exibindo e alinhando ícones do Menu */
+    .mobile-menu-btn {
+        display: block;
+        font-size: 1.4rem;
+        margin-right: 15px; /* Espaçamento em relação ao botão de tema */
+    }
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap; 
+        gap: 10px
+    }
+    
+    .marca {
+        flex: 1; /* Empurra os botões para a direita */
+    }
+    .marca h1{
+        font-size: 1.25rem;
+    }
+
+    /* Menu Lateral Off-screen (Hambúrguer) */
+    .links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--bg-primary);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1); /* Animação mais fluida */
+        z-index: 1000;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    }
+
+    /* Ativado via JavaScript */
+    .links.active {
+        right: 0;
+    }
+
+    .links ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+        width: 100%;
+    }
+
+    .links ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .links ul li a {
+        font-size: 1.3rem;
+        display: block;
+        padding: 10px;
+    }
+
+    /* Redimensionamento e alinhamento do Hero */
+    .hero {
+        padding: 120px 20px 50px;
+        gap: 30px;
+    }
+
+    .hero .logo {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .texto-principal h2 {
+        font-size: 2.2rem;
+        line-height: 1.3;
+    }
+
+    .texto-principal p {
+        font-size: 1rem;
+    }
+
+    /* Respiro geral nas seções */
+    .sobre, .projetos, .commit {
+        padding: 70px 5%;
+    }
+
+    .sobre-header h2, .projetos-header h2, .commit-header h2 {
+        font-size: 2rem;
+    }
+
+    /* Footer empilhado */
+    .footer-container { 
+        grid-template-columns: 1fr; 
+        text-align: center; 
+    }
+
+    .marca-col .footer-logo img {
+        margin: 0 auto 20px auto;
+        display: block;
+    }
+
+    .footer-social-links { 
+        justify-content: center; 
+    }
+}
+
+/* ---------------------------------------------------
+   Celulares muito pequenos (Até 480px) 
+   --------------------------------------------------- */
+@media (max-width: 480px) {
+    .texto-principal h2 { 
+        font-size: 1.8rem; 
+    }
+    
+    /* Botões 100% de largura para toque fácil */
+    .botoes, .hero .botoes { 
+        display: flex;
+        flex-direction: column;
+        width: 100%; 
+    }
+
+    .hero .botoes a {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .card-bio {
+        padding: 20px; /* Redução de respiro interno nos cards */
+    }
+
+    /* Ajuste do visual do terminal */
+    .card-terminal { 
+        font-size: 0.8rem; 
+    }
+    
+    .terminal-body {
+        padding: 15px;
+        overflow-x: auto; /* Permite rolagem lateral se o código for longo */
+    }
+
+    .projeto-imagem {
+        height: 180px;
+    }
+
+    /* Desabilita os efeitos 3D que causam bugs de clique/scroll no celular */
+    .projeto-card, .social-frame, .card-terminal { 
+        transform: none !important; 
+    }
+    
+    .btn-tema span {
+        display: none; /* Esconde o texto "Modo Escuro" para poupar espaço */
+    }
+}
