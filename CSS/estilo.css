@@ -1155,10 +1155,24 @@ img {
         grid-template-columns: 1fr; 
         text-align: center; 
     }
-
-    .marca-col .footer-logo img {
+    .footer-bottom-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+    .footer-logo img {
         margin: 0 auto 20px auto;
         display: block;
+    }
+    .marca-col {
+        max-width: 100%;
+        margin: 0 auto 25px auto;
+    }
+    .links-col ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .footer-social-links { 
