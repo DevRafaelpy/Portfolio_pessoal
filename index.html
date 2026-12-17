@@ -1,364 +1,852 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CommitDiario, Soluções completas para a sua necessidade">
-    <meta name="keywords" content="Site, Portfólio, HTML, CSS, JavaScript, Criação de Site, programa, programador">
-    <meta name="author" content="DevRafael">
-    <title>DevRafael</title>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio de Erick Rafael: Ciência de Dados, Análise de Dados, Python, Power BI e desenvolvimento de software."
+    />
+    <meta
+      name="keywords"
+      content="Ciência de Dados, Análise de Dados, Python, pandas, NumPy, Matplotlib, Power BI, Maceió, Portfólio"
+    />
+    <meta name="author" content="Erick Rafael Gonçalves da Silva" />
+    <meta name="theme-color" content="#f2f5f8" />
+    <meta property="og:title" content="Erick Rafael | Dados & Software" />
+    <meta
+      property="og:description"
+      content="Análise de dados, visualização e desenvolvimento de soluções com tecnologia."
+    />
+    <meta property="og:type" content="website" />
+    <title>Erick Rafael | Ciência de Dados & Software</title>
 
-    <link rel="stylesheet" href="CSS/estilo.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/estilo.css" />
+    <script src="JavaScript/index.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div id="loader" class="loader-container">
-        <div class="loader-spinner"></div>
-        <h3 class="colorido">Carregando</h3>
-    </div>
+    <header class="site-header" id="topo">
+      <nav class="nav-shell" aria-label="Navegação principal">
+        <a class="brand" href="#topo" aria-label="Erick Rafael — início">
+          <span class="brand-mark">ER</span>
+          <span class="brand-copy">
+            <strong>Erick Rafael</strong>
+            <small>dados & software</small>
+          </span>
+        </a>
 
-    <header class="header">
-        <nav class="navbar">
-            <div class="marca">
-                <h1>Dev_Rafael</h1>
-            </div>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span><span></span>
+        </button>
 
-            <div class="links">
-                <ul>
-                    <li><a href="#hero">Início</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#projetos">Projetos</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                </ul>
-            </div>
+        <div class="nav-links" id="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#competencias">Competências</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </div>
 
-            <button id="theme-toggle" class="btn-tema" aria-label="Alternar Tema">
-                <i class="fa-solid fa-moon"></i>
-                <span class="theme-text">Modo Escuro</span>
-            </button>
-
-            <button class="mobile-menu-btn" aria-label="Abrir Menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-            
-        </nav>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Ativar tema escuro"
+          aria-pressed="false"
+        >
+          <span class="theme-symbol" aria-hidden="true">◐</span>
+          <span class="theme-label">Tema</span>
+        </button>
+      </nav>
     </header>
 
-    <main>
-        
-        <section class="hero" id="hero">
+    <main id="conteudo">
+      <section class="hero section-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Portfólio ·
+            Maceió, AL, Brasil
+          </p>
+          <h1 id="hero-title">
+            Dados bem analisados.<br /><em>Decisões mais claras.</em>
+          </h1>
+          <p class="hero-lead">
+            Sou Erick Rafael, estudante de Ciência da Computação. Uno análise de
+            dados e programação para explorar informações, encontrar padrões e
+            construir soluções úteis.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="#projetos"
+              data-project-shortcut="dados"
+              >Explorar projetos de dados <span aria-hidden="true">↘</span></a
+            >
+            <a
+              class="button button-quiet"
+              href="https://www.linkedin.com/in/erick-rafaelsilva"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Conectar no LinkedIn <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="hero-areas" aria-label="Áreas de atuação">
+            <span><b>01</b> Análise exploratória</span>
+            <span><b>02</b> Visualização de dados</span>
+            <span><b>03</b> Desenvolvimento</span>
+          </div>
+        </div>
 
-            <div class="texto-principal">
-                <h1 class="titulo-hero">
-                    <span id="texto-digitado">Transformando ideias em experiências digitais completas.</span><span class="cursor">|</span>
-                </h1>
-                <p>Criando soluções digitais que fazem a <span class="colorido">diferença</span></p>
-
-                <div class="botoes">
-                    <a href="https://wa.me/5582988960965" target="_blank" class="contato">
-                        <i class="fa-brands fa-whatsapp"></i> Entre em Contato
-                    </a>
-                    <a href="https://instagram.com/rfael.silva_" target="_blank" class="instagram">
-                        <i class="fa-brands fa-instagram"></i> Página do Instagram
-                    </a>
-                    <a href="https://github.com/DevRafaelpy" target="_blank" class="github">
-                        <i class="fa-brands fa-github"></i> Meu GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/erick-rafaelsilva" target="_blank" class="linkedin">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
-                    </a>
-                </div>
+        <aside
+          class="hero-report"
+          aria-label="Resumo do estudo de aluguéis em São Paulo"
+        >
+          <div class="report-topline">
+            <span>ESTUDO EM DESTAQUE</span>
+            <span>CASE / 001</span>
+          </div>
+          <div class="report-heading">
+            <p class="report-kicker">Análise exploratória</p>
+            <h2>Preços de aluguel<br />em São Paulo</h2>
+            <p>Uma base imobiliária antes e depois do tratamento.</p>
+          </div>
+          <div class="report-metrics">
+            <div class="report-metric report-metric-wide">
+              <strong>11.655</strong>
+              <span>registros após a limpeza</span>
             </div>
-        </section>
-
-        <section class="sobre" id="sobre">
-            <div class="sobre-container">
-                <div class="sobre-header">
-                    <span class="tag-subtitulo"><i class="fa-solid fa-code"></i> Quem Sou Eu</span>
-                    <h2>A união entre <span class="colorido">criatividade, código e propósito</span>.</h2>
-                    <p class="sobre-intro">
-                        Transformando ideias em projetos de alto impacto visual e digital.
-                    </p>
-                </div>
-
-                <div class="sobre-grid">
-                    <div class="sobre-galeria">
-                        <div class="foto-card foto-principal">
-                            <img src="img/MinhaFoto.jpeg" alt="Sua Foto Profissional">
-                            <div class="foto-legend">
-                                <span><i class="fa-solid fa-user-check"></i> Foco & Desenvolvimento</span>
-                            </div>
-                        </div>
-
-                        <div class="foto-card foto-secundaria">
-                            <img src="img/setup.jpg" alt="Bastidores do Trabalho / Processo Criativo">
-                            <div class="foto-legend">
-                                <span><i class="fa-solid fa-lightbulb"></i> Processo Criativo</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sobre-conteudo">
-                        <div class="card-bio">
-                            <h3><i class="fa-solid fa-compass"></i> Minha Jornada</h3>
-                            <p>
-                                Acredito que grandes projetos são construídos com dedicação e evolução constante. Desde criança sou apaixonado por tecnologia e hoje transformo essa paixão em soluções digitais, unindo programação e design.
-                            </p>
-                            <p>
-                                E a cada código e projeto que construo, eles refletem minha filosofia de evoluir <strong>1% a cada dia</strong>.
-                            </p>
-                        </div>
-
-                        <div class="card-terminal">
-                            <div class="terminal-bar">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                                <span class="terminal-title">perfil.config.js</span>
-                            </div>
-                            <div class="terminal-body">
-                                <code>
-                                    <span class="keyword">const</span> desenvolvedor = {<br>
-                                    &nbsp;&nbsp;localizacao: <span class="string">"Maceió - AL"</span>,<br>
-                                    &nbsp;&nbsp;foco: <span class="string">"Desenvolvimento Web & Back-End"</span>,<br>
-                                    &nbsp;&nbsp;filosofia: <span class="string">"Evolução contínua a cada commit."</span>,<br>
-                                    &nbsp;&nbsp;status: <span class="string">"Pronto para criar!"</span><br>
-                                    };
-                                </code>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="sobre-habilidades">
-                    <h3><i class="fa-solid fa-layer-group"></i> Minhas Habilidades</h3>
-                    <div class="habilidades-tags">
-                        <div class="tag-item"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</div>
-                        <div class="tag-item"><i class="fa-brands fa-js"></i> JavaScript</div>
-                        <div class="tag-item"><i class="fa-solid fa-paintbrush"></i> Design & Artes Gráficas</div>
-                        <div class="tag-item"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
-                        <div class="tag-item"><i class="fa-brands fa-python"></i> Python</div>
-                    </div>
-                </div>
+            <div class="report-metric">
+              <strong>R$ 3.250,96</strong>
+              <span>preço médio</span>
             </div>
-        </section>
-
-        <section class="projetos" id="projetos">
-            <div class="projetos-container">
-                <div class="projetos-header">
-                    <span class="tag-subtitulo"><i class="fa-solid fa-folder-open"></i> Meus Trabalhos</span>
-                    <h2>Projetos em <span class="colorido">Destaque</span></h2>
-                    <p class="projetos-intro">
-                        Confira algumas das soluções que desenvolvi, variando entre desenvolvimento web, lógica em C e projetos visuais.
-                    </p>
-                </div>
-
-                <div class="projetos-grid">
-                    <article class="projeto-card">
-                        <div class="projeto-imagem">
-                            <img src="img/portfolio.png" alt="Preview do Portfólio CommitDiario">
-                            <span class="badge-categoria"><i class="fa-solid fa-globe"></i> Web Dev</span>
-                        </div>
-                        <div class="projeto-corpo">
-                            <h3>Portfólio Pessoal</h3>
-                            <p>
-                                Website portfólio autoral desenvolvido com foco em modernidade, responsividade e experiência do usuário para apresentar serviços e projetos.
-                            </p>
-                            <div class="projeto-tags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="projeto-acoes">
-                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
-                                    <i class="fa-brands fa-github"></i> Repositório
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="projeto-card">
-                        <div class="projeto-imagem">
-                            <img src="img/PixelVault.png" alt="Sistema de Biblioteca de Jogos em Python">
-                            <span class="badge-categoria"><i class="fa-solid fa-terminal"></i> Terminal / Python</span>
-                        </div>
-                        <div class="projeto-corpo">
-                            <h3>Sistema de Biblioteca de Jogos em Python</h3>
-                            <p>
-                                Aplicação desenvolvida em Python para rodar via terminal. Inclui Banco de dados SQLLite3, Tkinder e persistência de dados.
-                            </p>
-                            <div class="projeto-tags">
-                                <span>Python</span>
-                                <span>Terminal (CLI)</span>
-                                <span>Estrutura de Dados</span>
-                            </div>
-                            <div class="projeto-acoes">
-                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
-                                    <i class="fa-brands fa-github"></i> Repositório
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="projeto-card">
-                        <div class="projeto-imagem">
-                            <img src="img/artconfecções.png" alt="Confecção e Estamparia">
-                             <span class="badge-categoria"><i class="fa-solid fa-globe"></i> Web Dev</span>
-                        </div>
-                        <div class="projeto-corpo">
-                            <h3>Landing Page para Confecção</h3>
-                            <p>
-                                Página desenvolvida para apresentar o catálogo de produtos e serviços da gráfica/confecção, focada em atrair clientes e exibir a identidade visual da marca.
-                            </p>
-                            <div class="projeto-tags">
-                                <span>Web Design</span>
-                                <span>Estamparia</span>
-                                <span>Identidade Visual</span>
-                            </div>
-                            <div class="projeto-acoes">
-                                <a href="https://github.com/DevRafaelpy" target="_blank" class="btn-codigo">
-                                    <i class="fa-brands fa-github"></i> Repositório
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+            <div class="report-metric">
+              <strong>R$ 2.415,00</strong>
+              <span>preço mediano</span>
             </div>
-        </section>
+          </div>
+          <div class="report-foot">
+            <span>Python · pandas · Matplotlib</span>
+            <a
+              href="https://github.com/DevRafaelpy/analise-aluguel-sp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir projeto de análise de aluguéis no GitHub"
+              >Ver estudo ↗</a
+            >
+          </div>
+        </aside>
 
-        <section class="commit" id="blog">
-            <div class="commit-container">
-                <div class="commit-header">
-                    <span class="tag-subtitulo"><i class="fa-brands fa-instagram"></i> Bastidores & Conteúdo</span>
-                    <h2>Acompanhe minha <span class="colorido">rotina de código</span> no Instagram</h2>
-                    <p class="commit-intro">
-                        compartilho o meu dia a dia como desenvolvedor, bastidores de projetos em andamento, códigos práticos e estudos da faculdade.
-                    </p>
-                </div>
+        <div class="hero-index" aria-hidden="true">ER / 2026</div>
+      </section>
 
-                <div class="commit-grid">
-                    <div class="commit-card-visual">
-                        <div class="social-frame">
-                            <div class="social-header">
-                                <div class="perfil-info">
-                                    <i class="fa-solid fa-circle-user avatar-icon"></i>
-                                    <div>
-                                        <strong>@rfael.silva_</strong>
-                                        <span>Maceió, AL</span>
-                                    </div>
-                                </div>
-                                <i class="fa-solid fa-ellipsis"></i>
-                            </div>
-                            
-                            <div class="social-imagem">
-                                <img src="img/Livro.jpg" alt="Rotina de Programação e Estudos CommitDiario">
-                                <div class="social-overlay-badge">
-                                    <i class="fa-solid fa-fire"></i> Evolução Diária
-                                </div>
-                            </div>
+      <section class="intro-strip" aria-label="Resumo profissional">
+        <div class="section-shell intro-strip-inner">
+          <p>
+            Curiosidade analítica <span>+</span> raciocínio computacional
+            <span>+</span> comunicação visual
+          </p>
+          <a
+            href="https://github.com/DevRafaelpy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Acompanhe meu código no GitHub ↗</a
+          >
+        </div>
+      </section>
 
-                            <div class="social-footer">
-                                <div class="social-icons">
-                                    <i class="fa-regular fa-heart"></i>
-                                    <i class="fa-regular fa-comment"></i>
-                                    <i class="fa-regular fa-paper-plane"></i>
-                                </div>
-                                <p class="social-legenda">
-                                    <strong>@rfael.silva_:</strong> Mais um dia de código, aprendizados e criação de interfaces modernas! 🚀💻 #DevLife #WebDev #Maceio
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+      <section
+        class="about section-shell section-space"
+        id="sobre"
+        aria-labelledby="about-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">01 / Sobre</p>
+          <h2 id="about-title">Tecnologia com olhar <em>analítico.</em></h2>
+        </div>
 
-                    <div class="commit-conteudo">
-                        <h3><i class="fa-solid fa-laptop-code"></i> O que você encontra na página?</h3>
-                        
-                        <div class="topicos-list">
-                            <div class="topico-item">
-                                <div class="topico-icone"><i class="fa-solid fa-calendar-check"></i></div>
-                                <div class="topico-texto">
-                                    <h4>Evolução Técnica Constante</h4>
-                                    <p>Compartilho os desafios diários de código, estudos avançados e a busca contínua por aprimoramento no desenvolvimento web.</p>
-                                </div>
-                            </div>
-
-                            <div class="topico-item">
-                                <div class="topico-icone"><i class="fa-solid fa-lightbulb"></i></div>
-                                <div class="topico-texto">
-                                    <h4>Compartilhamento de Conhecimento</h4>
-                                    <p>Dicas práticas, soluções de bugs comuns e dicas de front-end para ajudar a comunidade de tecnologia.</p>
-                                </div>
-                            </div>
-
-                            <div class="topico-item">
-                                <div class="topico-icone"><i class="fa-solid fa-diagram-project"></i></div>
-                                <div class="topico-texto">
-                                    <h4>Transparência Profissional</h4>
-                                    <p>Bastidores reais de como construo projetos do zero, focando em organização de código, lógica e boas práticas.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="commit-cta">
-                            <a href="https://instagram.com/comm.itdiario" target="_blank" class="btn-instagram-sigam">
-                                <i class="fa-brands fa-instagram"></i> Siga no Instagram
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <div class="about-layout">
+          <div class="portrait-wrap">
+            <div class="portrait-frame">
+              <img
+                src="img/MinhaFoto.jpeg"
+                alt="Foto de Erick Rafael"
+                class="local-image"
+                data-fallback="portrait-fallback"
+              />
+              <div
+                class="portrait-fallback"
+                id="portrait-fallback"
+                aria-hidden="true"
+              >
+                ER
+              </div>
             </div>
-        </section>
+            <p class="portrait-caption">
+              <span class="caption-line"></span> Maceió · Alagoas · Brasil
+            </p>
+          </div>
+
+          <div class="about-content">
+            <p class="about-lead">
+              Minha trajetória começou pelo desenvolvimento de software. Hoje,
+              direciono essa base para a área de dados: entender o contexto,
+              preparar a informação e transformar análises em explicações que
+              façam sentido.
+            </p>
+            <p>
+              Curso Ciência da Computação na UNINASSAU e participo da comunidade
+              acadêmica como gestor da Liga Acadêmica de Dados. Nos projetos,
+              busco desenvolver uma visão que conecte programação, organização
+              de dados e apresentação dos resultados.
+            </p>
+            <p>
+              Também mantenho interesse por aplicações, automações e interfaces.
+              Essa experiência multidisciplinar me ajuda a pensar não apenas na
+              análise, mas em como uma solução pode ser construída e utilizada.
+            </p>
+
+            <div class="about-facts">
+              <div>
+                <span class="fact-label">FORMAÇÃO</span>
+                <strong>Ciência da Computação</strong>
+                <small>UNINASSAU</small>
+              </div>
+              <div>
+                <span class="fact-label">ATUAÇÃO ACADÊMICA</span>
+                <strong>Liga Acadêmica de Dados</strong>
+                <small>Gestão e colaboração</small>
+              </div>
+            </div>
+            <a
+              class="text-link"
+              href="https://www.linkedin.com/in/erick-rafaelsilva"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Mais sobre minha trajetória no LinkedIn
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="skills-section"
+        id="competencias"
+        aria-labelledby="skills-title"
+      >
+        <div class="section-shell section-space">
+          <div class="section-heading section-heading-wide">
+            <div>
+              <p class="eyebrow">02 / Ferramentas</p>
+              <h2 id="skills-title">
+                Uma base técnica em <em>construção.</em>
+              </h2>
+            </div>
+            <p class="section-intro">
+              Tecnologias presentes nos projetos e nos estudos que venho
+              desenvolvendo. A lista separa o núcleo de dados das competências
+              complementares de software.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-group skill-group-primary">
+              <span class="skill-index">A — FOCO ATUAL</span>
+              <h3>Dados & Analytics</h3>
+              <p>
+                Exploração, tratamento, análise estatística e comunicação visual
+                dos dados.
+              </p>
+              <div class="skill-tags">
+                <span>Python</span><span>pandas</span><span>NumPy</span
+                ><span>Matplotlib</span><span>Power BI</span
+                ><span>Jupyter Notebook</span
+                ><span>SQL · em desenvolvimento</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <span class="skill-index">B — BASE COMPLEMENTAR</span>
+              <h3>Desenvolvimento</h3>
+              <p>
+                Programação e estruturação de aplicações para resolver problemas
+                práticos.
+              </p>
+              <div class="skill-tags">
+                <span>Python</span><span>FastAPI</span><span>HTML</span
+                ><span>CSS</span><span>JavaScript</span><span>PostgreSQL</span
+                ><span>SQLite</span>
+              </div>
+            </article>
+            <article class="skill-group">
+              <span class="skill-index">C — FLUXO DE TRABALHO</span>
+              <h3>Ferramentas</h3>
+              <p>Organização, versionamento e construção dos projetos.</p>
+              <div class="skill-tags">
+                <span>Git</span><span>GitHub</span><span>VS Code</span
+                ><span>PyCharm</span><span>Figma</span>
+              </div>
+            </article>
+          </div>
+          <p class="skills-note">
+            <span aria-hidden="true">↳</span> Tecnologias listadas representam
+            contato prático e/ou estudo; não indicam o mesmo nível de domínio em
+            todas elas.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="projects section-shell section-space"
+        id="projetos"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-heading section-heading-wide projects-heading">
+          <div>
+            <p class="eyebrow">03 / Projetos selecionados</p>
+            <h2 id="projects-title">
+              Trabalho aplicado,<br /><em>aprendizado documentado.</em>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Os projetos de dados aparecem primeiro. As demais experiências
+            mostram a base de programação, construção de sistemas e comunicação
+            visual que complementa essa trajetória.
+          </p>
+        </div>
+
+        <div class="project-toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar projetos">
+            <button
+              class="filter-button is-active"
+              type="button"
+              data-filter="todos"
+              aria-pressed="true"
+            >
+              Todos <span>7</span>
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="dados"
+              aria-pressed="false"
+            >
+              Dados & Analytics <span>3</span>
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="outros"
+              aria-pressed="false"
+            >
+              Outros projetos <span>4</span>
+            </button>
+          </div>
+          <p class="project-count" id="project-count" aria-live="polite">
+            7 projetos exibidos
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- FOCO PRINCIPAL: DADOS -->
+          <article class="project-card project-featured" data-category="dados">
+            <div class="project-visual image-visual data-image-visual">
+              <img
+                src="img/Analise-Aluguel-SP.png"
+                alt="Gráfico de barras com os dez bairros de maiores preços médios de aluguel no estudo de São Paulo"
+                class="local-image"
+                data-fallback="rental-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="rental-fallback"
+                aria-hidden="true"
+              >
+                <span>ANÁLISE DE ALUGUÉIS</span
+                ><strong>CAPTURA INDISPONÍVEL</strong
+                ><small>VERIFIQUE A PASTA IMG</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">DADOS & ANALYTICS</span
+                ><span class="project-number">01 / 03</span>
+              </div>
+              <h3>Análise de preços de aluguéis em São Paulo</h3>
+              <p class="project-summary">
+                Estudo exploratório para compreender a distribuição dos preços e
+                observar diferenças entre bairros da cidade.
+              </p>
+              <div class="case-grid">
+                <div>
+                  <span>PROBLEMA</span>
+                  <p>
+                    Comparar preços de aluguel sem deixar que valores extremos
+                    distorçam a leitura do mercado.
+                  </p>
+                </div>
+                <div>
+                  <span>DADOS & ABORDAGEM</span>
+                  <p>
+                    11.657 registros e 8 colunas. Verificação de nulos e
+                    duplicados, remoção de valores inválidos e análise por
+                    bairro com mínimo de 30 anúncios.
+                  </p>
+                </div>
+                <div>
+                  <span>FERRAMENTAS</span>
+                  <p>Python, pandas, NumPy, Matplotlib e Jupyter Notebook.</p>
+                </div>
+                <div>
+                  <span>RESULTADO</span>
+                  <p>
+                    11.655 registros após a limpeza. Média de R$ 3.250,96 e
+                    mediana de R$ 2.415,00; a diferença evidencia a influência
+                    de imóveis mais caros.
+                  </p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>EDA</span><span>Limpeza</span
+                ><span>Estatística descritiva</span><span>Visualização</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/DevRafaelpy/analise-aluguel-sp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Explorar repositório <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="dados">
+            <div class="project-visual image-visual data-image-visual">
+              <img
+                src="img/dashboard-vendas.png"
+                alt="Captura do dashboard de vendas desenvolvido no Power BI"
+                class="local-image"
+                data-fallback="sales-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="sales-fallback"
+                aria-hidden="true"
+              >
+                <span>DASHBOARD DE VENDAS</span
+                ><strong>CAPTURA INDISPONÍVEL</strong
+                ><small>VERIFIQUE A PASTA IMG</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">BUSINESS INTELLIGENCE</span
+                ><span class="project-number">02 / 03</span>
+              </div>
+              <h3>Dashboard de vendas — Power BI</h3>
+              <p class="project-summary">
+                Painel interativo que reúne indicadores comerciais, desempenho
+                por marca e evolução mensal.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>PROBLEMA</span>
+                  <p>
+                    Consolidar indicadores comerciais em uma visão executiva e
+                    permitir recortes por marca e período.
+                  </p>
+                </div>
+                <div>
+                  <span>ABORDAGEM & FERRAMENTAS</span>
+                  <p>
+                    Base fictícia Contoso/Litware, arquivo Excel e dashboard
+                    Power BI com cartões, barras e visual combinado de
+                    faturamento e quantidade por mês.
+                  </p>
+                </div>
+                <div>
+                  <span>RESULTADO</span>
+                  <p>
+                    Faturamento total documentado de 64,17 milhões na base de
+                    demonstração. A marca Contoso lidera o ranking apresentado.
+                  </p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>Power BI</span><span>Excel</span><span>Dashboard</span
+                ><span>Indicadores</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/DevRafaelpy/dashboard-vendas-powerbi"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Explorar repositório <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="dados">
+            <div class="project-visual image-visual data-image-visual">
+              <img
+                src="img/Analise-Criminalidade.png"
+                alt="Captura do notebook de análise de criminalidade com leitura de dados de ocorrências"
+                class="local-image"
+                data-fallback="crime-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="crime-fallback"
+                aria-hidden="true"
+              >
+                <span>ANÁLISE DE CRIMINALIDADE</span
+                ><strong>CAPTURA INDISPONÍVEL</strong
+                ><small>VERIFIQUE A PASTA IMG</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">ESTUDO EM ANDAMENTO</span
+                ><span class="project-number">03 / 03</span>
+              </div>
+              <h3>Análise da criminalidade do Brasil</h3>
+              <p class="project-summary">
+                Repositório dedicado ao tema da criminalidade no Brasil, com
+                pastas de dados e notebook.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>ESCOPO IDENTIFICADO</span>
+                  <p>
+                    O nome do projeto indica o tema nacional; o repositório
+                    contém diretórios `data` e `notebook`.
+                  </p>
+                </div>
+                <div>
+                  <span>O QUE FALTA DOCUMENTAR</span>
+                  <p>
+                    Fonte e período da base, variáveis analisadas, etapas de
+                    tratamento, métodos e resultados.
+                  </p>
+                </div>
+                <div>
+                  <span>RESULTADO</span>
+                  <p>
+                    Não são apresentados achados estatísticos neste portfólio
+                    enquanto a documentação pública não sustentar essas
+                    conclusões.
+                  </p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>Dados</span><span>Notebook</span
+                ><span>Documentação a completar</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/DevRafaelpy/Analise-da-criminalidade-do-Brasil"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver repositório <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <!-- OUTRAS FRENTES -->
+          <article class="project-card project-other" data-category="outros">
+            <div class="project-visual image-visual">
+              <img
+                src="img/PixelVault.png"
+                alt="Captura do aplicativo PixelVault"
+                class="local-image"
+                data-fallback="pixel-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="pixel-fallback"
+                aria-hidden="true"
+              >
+                <span>PIXEL VAULT</span><strong>GAME LIBRARY</strong
+                ><small>PYTHON / SQLITE</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">APLICAÇÃO DESKTOP</span
+                ><span class="project-number">04 / 07</span>
+              </div>
+              <h3>PixelVault — biblioteca gamer</h3>
+              <p class="project-summary">
+                Aplicativo desktop para organizar jogos, registrar notas,
+                acompanhar progresso e consultar estatísticas.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>ABORDAGEM</span>
+                  <p>
+                    Cadastro, busca em tempo real e persistência local em
+                    SQLite, com estatísticas de quantidade, jogos concluídos,
+                    nota média e taxa de conclusão.
+                  </p>
+                </div>
+                <div>
+                  <span>FERRAMENTAS</span>
+                  <p>Python 3, Tkinter e SQLite (`sqlite3`).</p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>Python</span><span>Tkinter</span><span>SQLite</span
+                ><span>CRUD</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/DevRafaelpy/Pixel-Vault"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Explorar repositório <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <article class="project-card project-other" data-category="outros">
+            <div class="project-visual image-visual data-image-visual">
+              <img
+                src="img/Oink-Bank.png"
+                alt="Captura da interface do sistema acadêmico Oink Bank"
+                class="local-image"
+                data-fallback="oink-fallback"
+              />
+              <div class="image-fallback" id="oink-fallback" aria-hidden="true">
+                <span>OINK BANK</span><strong>CAPTURA INDISPONÍVEL</strong
+                ><small>VERIFIQUE A PASTA IMG</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">SISTEMA COLABORATIVO</span
+                ><span class="project-number">05 / 07</span>
+              </div>
+              <h3>Oink Bank — sistema bancário web</h3>
+              <p class="project-summary">
+                Projeto acadêmico em equipe que integra uma PWA, uma API REST e
+                um site institucional para simular operações bancárias.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>CONTRIBUIÇÃO</span>
+                  <p>
+                    Participação na documentação e organização dos materiais do
+                    projeto, em colaboração com a equipe de desenvolvimento.
+                  </p>
+                </div>
+                <div>
+                  <span>TECNOLOGIAS DO PROJETO</span>
+                  <p>
+                    Java, Spring Boot, JavaScript, HTML/CSS, API REST e
+                    persistência relacional.
+                  </p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>Projeto em equipe</span><span>API REST</span
+                ><span>Documentação</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/Esley-Bertoldo/oink-bank"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ver repositório da equipe <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <article class="project-card project-other" data-category="outros">
+            <div class="project-visual image-visual portfolio-visual">
+              <img
+                src="img/portfolio.png"
+                alt="Captura da versão anterior do portfólio"
+                class="local-image"
+                data-fallback="portfolio-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="portfolio-fallback"
+                aria-hidden="true"
+              >
+                <span>ER / PORTFOLIO</span><strong>INTERFACE WEB</strong
+                ><small>HTML · CSS · JS</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">FRONT-END</span
+                ><span class="project-number">06 / 07</span>
+              </div>
+              <h3>Portfólio pessoal</h3>
+              <p class="project-summary">
+                Projeto autoral de interface web, agora em reformulação para
+                apresentar com mais clareza a evolução em dados e analytics.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>ABORDAGEM</span>
+                  <p>
+                    Estrutura semântica, responsividade, organização visual e
+                    interações com JavaScript.
+                  </p>
+                </div>
+                <div>
+                  <span>FERRAMENTAS</span>
+                  <p>HTML, CSS e JavaScript.</p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span
+                ><span>UX/UI</span>
+              </div>
+              <a
+                class="project-link"
+                href="https://github.com/DevRafaelpy/Portfolio_pessoal"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Explorar repositório <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+
+          <article class="project-card project-other" data-category="outros">
+            <div class="project-visual image-visual">
+              <img
+                src="img/artconfecções.png"
+                alt="Captura da landing page para confecção"
+                class="local-image"
+                data-fallback="confec-fallback"
+              />
+              <div
+                class="image-fallback"
+                id="confec-fallback"
+                aria-hidden="true"
+              >
+                <span>WEB DESIGN</span><strong>CONFECÇÃO</strong
+                ><small>LANDING PAGE</small>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <span class="project-type">WEB & DESIGN</span
+                ><span class="project-number">07 / 07</span>
+              </div>
+              <h3>Landing page para confecção</h3>
+              <p class="project-summary">
+                Página de apresentação de produtos e serviços com atenção à
+                identidade visual e à organização do conteúdo.
+              </p>
+              <div class="case-grid case-grid-stacked">
+                <div>
+                  <span>CONTRIBUIÇÃO</span>
+                  <p>
+                    Experiência complementar em construção de interfaces e
+                    comunicação visual.
+                  </p>
+                </div>
+                <div>
+                  <span>OBSERVAÇÃO</span>
+                  <p>
+                    O portfólio anterior contém a descrição e o caminho de uma
+                    captura local; não localizei um repositório público
+                    específico para este projeto.
+                  </p>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>Web design</span><span>Identidade visual</span
+                ><span>Front-end</span>
+              </div>
+              <span class="project-link project-link-muted"
+                >Projeto visual · sem repositório identificado</span
+              >
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>
+          Nenhum projeto encontrado neste filtro.
+        </p>
+      </section>
+
+      <section
+        class="contact-section"
+        id="contato"
+        aria-labelledby="contact-title"
+      >
+        <div class="section-shell contact-layout">
+          <div>
+            <p class="eyebrow">04 / Contato</p>
+            <h2 id="contact-title">
+              Vamos conversar sobre<br /><em>dados e tecnologia?</em>
+            </h2>
+            <p class="contact-copy">
+              Estou aberto a trocar experiências, colaborar em projetos e
+              conhecer oportunidades na área de dados e desenvolvimento.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a
+              class="contact-primary"
+              href="https://wa.me/5582988960965"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span>WhatsApp</span><strong>Enviar mensagem ↗</strong></a
+            >
+            <a
+              href="https://www.linkedin.com/in/erick-rafaelsilva"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span>LinkedIn</span><strong>Conectar ↗</strong></a
+            >
+            <a
+              href="https://github.com/DevRafaelpy"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span>GitHub</span><strong>Ver código ↗</strong></a
+            >
+            <a
+              href="https://instagram.com/rfael.silva_"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span>Instagram pessoal · @rfael.silva_</span
+              ><strong>Acompanhar ↗</strong></a
+            >
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-col marca-col">
-                <p>
-                    Transformando ideias em experiências digitais modernas e evoluindo a cada commit.
-                </p>
-                <span class="footer-local"><i class="fa-solid fa-location-dot"></i> Maceió - Alagoas, Brasil</span>
-            </div>
-
-            <div class="footer-col links-col">
-                <h4>Navegação</h4>
-                <ul>
-                    <li><a href="#hero"><i class="fa-solid fa-chevron-right"></i> Início</a></li>
-                    <li><a href="#sobre"><i class="fa-solid fa-chevron-right"></i> Sobre Mim</a></li>
-                    <li><a href="#projetos"><i class="fa-solid fa-chevron-right"></i> Projetos</a></li>
-                    <li><a href="#blog"><i class="fa-solid fa-chevron-right"></i> Blog</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col redes-col">
-                <h4>Conecte-se Comigo</h4>
-                <p>Siga minhas redes ou entre em contato para desenvolvermos algo incrível juntos.</p>
-                <div class="footer-social-links">
-                    <a href="https://wa.me/5582988960965" target="_blank" title="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                    <a href="https://instagram.com/comm.itdiario" target="_blank" title="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/DevRafaelpy" target="_blank" title="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/erick-rafaelsilva" target="_blank" class="Linkedin">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="footer-bottom-container">
-                <p>&copy; 2026 <strong>Dev_Rafael</strong>. Todos os direitos reservados.</p>
-                <p class="desenvolvido">Desenvolvido com <i class="fa-solid fa-heart colorido"></i> em Maceió/AL</p>
-            </div>
-        </div>
+    <footer class="site-footer">
+      <div class="section-shell footer-inner">
+        <a class="brand footer-brand" href="#topo">
+          <span class="brand-mark">ER</span>
+          <span class="brand-copy"
+            ><strong>Erick Rafael</strong><small>dados & software</small></span
+          >
+        </a>
+        <p>Construindo repertório, um projeto de cada vez.</p>
+        <span class="footer-copy"
+          >© <span id="current-year">2026</span> Erick Rafael</span
+        >
+      </div>
     </footer>
-
-    <script src="JavaScript/index.js"></script>
-</body>
+  </body>
 </html>
